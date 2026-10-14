@@ -61,6 +61,10 @@ MAX_WALLTIME = 180
 # 3 is a reserve that is generated but never run in Phase 4 unless an
 # addendum written beforehand says so.
 PARTITION_BY_SEED = {1: "C-probe", 2: "C-final", 3: "C-reserve"}
+# Phase 5 (docs/PHASE5_PLAN.md): generation seeds 11-13 are the screening
+# partition, used offline to eliminate candidates; they are never used as
+# validation. Seed 3 stays the untouched reserve.
+PARTITION_BY_SEED.update({11: "P5-screen", 12: "P5-screen", 13: "P5-screen"})
 
 
 def scenario_name(family: str, seed: int) -> str:
