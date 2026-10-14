@@ -28,7 +28,8 @@ MANIFESTS = sorted(COMPARATORS.glob("*.json"))
 # Number of agent modules in each frozen package (the Phase 2 package added
 # coverage.py). Typed here, not read from the manifest, so that a manifest
 # and package that lose a file together still fail.
-EXPECTED_FILES = {"p1_ddc6897": 14, "p2_540054b": 15, "p3_067818a": 16, "p4_ce09cb7": 16}
+EXPECTED_FILES = {"p1_ddc6897": 14, "p2_540054b": 15, "p3_067818a": 16, "p4_ce09cb7": 16,
+                  "p5_dc927bf": 16}
 
 
 def test_registered_comparators():
@@ -128,6 +129,11 @@ def test_comparator_is_importable_and_isolated():
     assert b2_delivery.ApproachSet is not current_delivery.ApproachSet
     assert r2_red.PlaceBrain is not current_red.PlaceBrain
     assert r2_red.PlaceBrain.__mro__[1].__module__ == "devtools.comparators.p3_067818a.base"
+    # The frozen B4-S package (Phase 5) resolves its own modules too.
+    from devtools.comparators.p5_dc927bf import blue as b4s_blue
+    assert hasattr(b4s_blue.RescueBrain, "_verified_approach")
+    assert b4s_blue.BrainBase.__module__ == "devtools.comparators.p5_dc927bf.base"
+    assert b4s_blue.RescueBrain is not current_blue.RescueBrain
     # Agent code must never import the comparators.
     solutions = REPO / "src" / "swarm_rescue" / "solutions"
     for path in solutions.rglob("*.py"):

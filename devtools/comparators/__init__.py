@@ -23,6 +23,10 @@ Git history. A comparator is selected in the runner with
   unknown disposal center while carrying) with R2, at ``ce09cb7``. Not
   adopted (docs/PHASE4_PLAN.md, addendum 3); kept for its tests and as a
   starting point.
+* ``p5_dc927bf``: the Phase 5 blue candidate B4-S (B2 plus approach seeking
+  for carriers without a verified approach, a grasp guard and message
+  validation) with R2, at ``dc927bf``. Frozen as the reference for Phase 5
+  successors developed from it; not adopted.
 
 Nothing under ``solutions/`` may import this package.
 """
