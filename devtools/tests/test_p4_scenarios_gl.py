@@ -30,9 +30,16 @@ PRESENT = sorted(p.stem[len("truth_"):] for p in FIXTURES.glob("truth_P4*.npz"))
 
 
 def test_fixture_set_is_complete_when_present():
+    """Every C-probe and C-final fixture is present; besides them only the
+    Phase 5 screening scenarios (generation seeds 11-13) may be, and never a
+    C-reserve scenario (generation seed 3), which stays unextracted."""
     if not PRESENT:
         pytest.skip("no Phase 4 fixtures extracted in this checkout")
-    assert PRESENT == sorted(S.registered_names(seeds=(1, 2))), PRESENT
+    phase4 = set(S.registered_names(seeds=(1, 2)))
+    screen = set(S.registered_names(seeds=(11, 12, 13)))
+    assert phase4 <= set(PRESENT), sorted(phase4 - set(PRESENT))
+    assert set(PRESENT) <= phase4 | screen, sorted(set(PRESENT) - phase4 - screen)
+    assert not set(PRESENT) & set(S.registered_names(seeds=(3,)))
 
 
 @pytest.mark.parametrize("name", PRESENT)
