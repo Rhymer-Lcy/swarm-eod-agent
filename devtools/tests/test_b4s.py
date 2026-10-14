@@ -1,6 +1,7 @@
 """Phase 5, candidate B4-S: approach seeking while carrying, and the grasp guard.
 
-B4-S (``solutions/eod/blue.py``) differs from the frozen B2 (``p3_067818a``):
+B4-S (frozen as ``devtools/comparators/p5_dc927bf``; it was ``solutions/eod/blue.py``
+at ``dc927bf``) differs from the frozen B2 (``p3_067818a``):
 
 1. Where B2's carrier has no exit, B4-S looks for one. Center unknown: it
    explores reachable unsearched or frontier cells along planned paths (B2
@@ -39,7 +40,7 @@ from devtools.simlab import delivery_fixtures as DF  # noqa: E402
 from devtools.tests import test_b3_seek_center as TB3  # noqa: E402
 from devtools.tests import test_blue_delivery as TBD  # noqa: E402
 from devtools.tests import test_p4_risk_a as RA  # noqa: E402
-from swarm_rescue.solutions.eod import blue as b4_blue  # noqa: E402
+from devtools.comparators.p5_dc927bf import blue as b4_blue  # noqa: E402
 from swarm_rescue.solutions.eod import params as P  # noqa: E402
 from swarm_rescue.solutions.eod.comms import make_message  # noqa: E402
 from swarm_rescue.solutions.eod.motion import LocalView  # noqa: E402
