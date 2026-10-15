@@ -1134,3 +1134,60 @@ bombs undisposed for all seven arms. Red: see PHASE5_PLAN.md section 9.2.
 * A sync helper first omitted staged files from the overlay; the tests
   caught it (the server ran the parent's `blue.py`) before any result
   depended on it.
+
+### 11.6 Checkpoint-C audit (2026-10-15)
+
+An independent audit before any Phase 5 start (ledger: 0 of 24; C-reserve
+untouched). Offline and analysis work only, on the remote server, NUMA node
+0, under the CPU-only gate.
+
+* **Records.** An independent aggregation of the raw records found 695 in
+  44 attempt directories, all with exit status 0 and non-empty output: 559
+  blue runs on named scenarios, 28 blue development probes on unit fixtures
+  (modified trees; in no table), 108 red runs. Every total in PHASE5_PLAN.md
+  section 11.1 is reproduced. No arm ran any configuration twice.
+* **Correction.** Revision 1 of the plan described the CorridorV1 offline
+  seed 2 case with congestion figures (approach failures 35 against 1,
+  crowded carrier-pair steps 2660 against 949) that belong to B4-N. For
+  B4-SDN r2 in that run crowding was lower than B2's (863) and approach
+  failures 2. r2 was ahead of B2 through its sixth disposal and disposed
+  nothing after step 3922; its two undelivered carriers knew the center but
+  cycled between carry goals and view seeking around the walled sides
+  without finding the open face (per-drone trace, positions every 50
+  steps).
+* **Ablation (P5CC-A001, 13 runs).** r2 rerun on CorridorV1 seed 2:
+  identical to its screening record. r2 with the relaxed fallback disabled
+  by one replacement, CorridorV1 and CorridorV2 with their Phase 4 layouts,
+  offline seeds 1-6:
+
+  | Arm | Bombs (12 runs) | Health lost | Against r2: more / equal / fewer |
+  |---|---|---|---|
+  | B2 | 10 | 268 | - |
+  | B4-SDN r2 | 85 | 1207 | - |
+  | r2 without the relaxed fallback | 84 | 1164 | 4 / 3 / 5 |
+
+  Single runs moved by up to 5 bombs in either direction; inside r2 the
+  relaxed fallback has no measurable net offline effect.
+* **Mutants of r2.** Three planted mutants (no scouting grace, no relaxed
+  fallback, no scouting), each caught by r2's own tests (`test_b4d.py`,
+  `test_b4sdn.py`) with the unmutated export passing; the baseline can pass
+  only with the export's own `blue.py` imported.
+* **Damage decomposition (offline).** r2's excess health loss over B4-S is
+  unloaded drone-drone contact (S hidden families: 881 against 436 points;
+  development corridor and pocket: 1003 against 386); carrier contact is
+  similar (1055 against 1088; 653 against 645).
+* **Collision-loop calibration (real rounds).** Over the 55 rescue rounds of
+  Phases 1-4 with a truth log, the largest health loss of one drone within
+  any 1000-step window was at most 5 in B2's 20 instrumented rounds of
+  Phases 3-4, at most 8 in any round without a known collision loop, and 14
+  in round S2-2 (B3, two drones on one bomb).
+* **Identity.** Between the Phase 4 round V-C2 and the r2 commit the
+  framework, runner, truth logger, round wrapper, B2's code and the
+  CorridorV1 specification are byte-identical (content comparison against
+  the preserved pre-rewrite history; V-C2's recorded commit identifier is
+  pre-rewrite). The runner records the selector string, not the loaded
+  files; the plan adds an identity probe before each start.
+* **Deviations.** One probe wrote a temporary log file to the server's
+  temporary directory instead of the clone's `_local/`; it was removed. Two
+  probes were deferred by the occupancy gate and repeated on other node-0
+  CPUs.
