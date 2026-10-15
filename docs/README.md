@@ -56,6 +56,7 @@ Recorded results are unaffected.
 | [PHASE3_REPORT.md](PHASE3_REPORT.md) | Phase 3 completion report: Map03 delivery root cause, B2, red diagnosis and R2, budget, limits |
 | [PHASE4_PLAN.md](PHASE4_PLAN.md) | Phase 4 validation protocol (partitions, custom-geometry scenarios, budget, decision rules), frozen before evaluation, with dated addenda |
 | [PHASE4_REPORT.md](PHASE4_REPORT.md) | Phase 4 completion report: generalization results, Risks A-C, the B3 decision, reproducibility, limits |
+| [PHASE5_PLAN.md](PHASE5_PLAN.md) | Phase 5 plan **draft** for owner review: offline multi-hypothesis cycle results, shortlist, successor rules and the proposed first tranche; not frozen |
 
 ## Repository layout
 
