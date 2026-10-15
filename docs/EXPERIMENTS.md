@@ -1046,3 +1046,91 @@ Seven planted mutants (no seeking; B2's straight drive to the start area; no
 grasp guard; every known center treated as verified; terminal push without
 a certificate; no message validation; no escape) each make tests fail. The
 full suite passes on the remote server (278 tests).
+
+## 11. Phase 5 (2026-10-15): multi-hypothesis offline cycle
+
+No simulator start (Phase 5 ledger: 0 of 24). 695 individual offline runs
+(attempts P5C1-D*, R*, H*, S*, X*), all with a non-empty output and exit
+status 0, plus unit, mutation and full-suite tests. Offline results are
+development and screening signals only. The plan draft with the shortlist
+and the proposed first tranche is docs/PHASE5_PLAN.md (section 9).
+
+### 11.1 Partitions and tooling
+
+* B4-S is frozen as `devtools/comparators/p5_dc927bf`; its tests run against
+  the frozen package.
+* Screening partition S: generation seeds 11-13 of the seven families
+  (`p4_scenarios.PARTITION_BY_SEED`, label `P5-screen`); framework fixtures
+  were extracted without a simulation step or an agent (21 scenarios; every
+  framework raster lies within 2 px of its specification) and one uniform
+  layout per blue scenario was generated. The C-reserve scenarios
+  (generation seed 3) were neither extracted nor run; the fixture test now
+  fails if one is present.
+* Cross-role study: 14 layouts written by real red rounds of Phases 1-4
+  (R0.1, R1 and R2 on Map01-Map05; R2 on the four synthetic red maps),
+  copied byte for byte with their SHA-256, run by each blue arm offline.
+
+### 11.2 Diagnoses that selected the candidates
+
+* Hidden center (B4-S, CorridorV1/V2, seeds 1-6): after every drone carried
+  (steps 623-813), the center was found by carriers at steps 1275-2445; in
+  the three runs where an unloaded drone saw it first, at 381-661. After
+  discovery 34-91 % of carrier steps had no route on B2's carry field.
+  Offline health loss was almost entirely drone-drone contact.
+* The B4-S CorridorV1 seed 2 deficit (9 against 10): B2's last unloaded
+  drone saw the center at step 661, all drones carried by step 874; in B4-S
+  no drone saw it before step 1873. A suspected repulsion of explorers by
+  carriers' published seek goals is not supported (unloaded discoveries in 2
+  of 12 B4-S runs against 1 of 12 B2 runs).
+* Red (R2, 18 runs): the team map held as much wall at the start of
+  placement as at submission (recall 0.52-0.62 at both times), so later
+  placement cannot help; on the mixed family R2 placed 6-24 points below a
+  simple greedy on its own map in 5 of 6 runs (mechanism not identified).
+
+### 11.3 Candidates (local branches, not published)
+
+| Id | Branch, commit | Change |
+|---|---|---|
+| B4-N | `p5c1/b4n` bb8de0a | B2 + a relaxed carry field when B2's gives no route: impassable margin = drone radius + 1 px (distance-built kernel), the ring to 24 px passable at cost 8 only where observed free |
+| B4-SD | `p5c1/b4d` 33eceee | B4-S + no claims while the center is unknown (to T/4 or until nothing is left to explore); a scout that declined a bomb reports busy |
+| B4-SN | `p5c1/b4sn` 7a3049d | B4-S + B4-N's fallback |
+| B4-SDN | `p5c1/b4sdn` 3f72846 | B4-SD + B4-N's fallback |
+| B4-SDN r2 | `p5c1/b4sdn2` 01ac0d0 | B4-SDN, scouting only after 40 steps |
+| R3-H | `p5c1/r3h` 8027a3a | R2, enclosed unknown regions at half a wall in placement |
+
+Defects found and fixed during development, each with a test: a 5 x 5
+elliptic OpenCV kernel is not symmetric (a cell 12.6 px from a wall would
+have been passable); unobserved cells along a wall seen edge-on made walls
+porous for the relaxed planner (routes into walls on a 50 px slot); B4-D
+ended scouting on the empty map of the first step; the first B4-D version
+reported scouts as busy and diverged from B4-S where the center is in view.
+`motion.drive` keeps carriers out of passages narrower than about 59 px
+whatever the planner says; B4-N addresses only passages wide enough for a
+carrier that the map closes (P4-A016). Planted mutants: 12 of 12 caught, with
+every unmutated baseline passing (a first attempt was void: its baselines
+failed because a relative import path fell back to the installed package).
+
+### 11.4 Screening results
+
+See PHASE5_PLAN.md section 9.1 for the bomb totals by set and arm. Signs on
+S hidden families against B2: every S-based arm disposed more in 18 runs and
+the same in 6 (pocket, all 10 of 10). Against B4-S, r2 disposed more in 13
+runs, the same in 9 and fewer in 2. All arms disposed every bomb on the
+ordinary families (S) and on Map01-Map05; B4-SD and B4-SDN finished
+Map01-Map03 later than B2, r2 did not. On the 14 red-produced layouts every
+arm disposed the same 138 of 140 bombs; the R2 layout on P4MixedV1 left 2
+bombs undisposed for all seven arms. Red: see PHASE5_PLAN.md section 9.2.
+
+### 11.5 Process deviations
+
+* The candidate B4-SDN and offline seeds 3-6 on the S corridor variants were
+  added after the first screening wave (addendum 1 of the private screening
+  plan, written before those runs); the revision r2 followed development
+  evidence (addendum 2). S results of these arms are therefore not blind.
+* One batch was deferred by the occupancy gate at launch (CPUs busy) and
+  rerun under a new attempt identifier; a deferred batch is not an
+  experiment. The network to the server dropped once; every batch had
+  completed and none was rerun.
+* A sync helper first omitted staged files from the overlay; the tests
+  caught it (the server ran the parent's `blue.py`) before any result
+  depended on it.
